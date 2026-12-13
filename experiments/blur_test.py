@@ -12,7 +12,7 @@ blur_total = 0
 for path in sorted(Path("data/patches").glob("*.jpg")):
     gray = cv2.imread(str(path), cv2.IMREAD_GRAYSCALE)
 
-    # 1) the original patch should be called SHARP
+    
     score = calculate_sharpness(gray)["laplacian_variance"]
     sharp_total += 1
     if score >= CUTOFF:
@@ -20,7 +20,7 @@ for path in sorted(Path("data/patches").glob("*.jpg")):
     else:
         print(f"{path.name}: original wrongly called blurry (score {score:.0f})")
 
-    # 2) blurred copies should be called BLURRY
+    
     for sigma in [1.0, 2.0, 4.0]:
         blurred = cv2.GaussianBlur(gray, (0, 0), sigma)
         score = calculate_sharpness(blurred)["laplacian_variance"]
